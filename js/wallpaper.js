@@ -1,0 +1,1 @@
+function applyWallpaper() { document.getElementById("desktop").style.background = wallpapers[wallpaperIndex] } function changeWallpaper() { wallpaperIndex = (wallpaperIndex + 1) % wallpapers.length, localStorage.setItem("webmac-wallpaper", wallpaperIndex), applyWallpaper(), showNotification("Desktop", "Wallpaper changed.") }

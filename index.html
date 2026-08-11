@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Web</title>
+    <link rel="stylesheet" type="text/css" href="css/root.css" />
+    <link rel="stylesheet" type="text/css" href="css/desktop.css" />
+    <link rel="stylesheet" type="text/css" href="css/topmenu.css" />
+    <link rel="stylesheet" type="text/css" href="css/controlcenter.css" />
+    <link rel="stylesheet" type="text/css" href="css/desktopicons.css" />
+    <link rel="stylesheet" type="text/css" href="css/window.css" />
+    <link rel="stylesheet" type="text/css" href="css/dock.css" />
+    <link rel="stylesheet" type="text/css" href="css/finder.css" />
+    <link rel="stylesheet" type="text/css" href="css/terminal.css" />
+    <link rel="stylesheet" type="text/css" href="css/notes.css" />
+    <link rel="stylesheet" type="text/css" href="css/calculator.css" />
+    <link rel="stylesheet" type="text/css" href="css/settings.css" />
+    <link rel="stylesheet" type="text/css" href="css/about.css" />
+    <link rel="stylesheet" type="text/css" href="css/launchpad.css" />
+    <link rel="stylesheet" type="text/css" href="css/notifications.css" />
+    <link rel="stylesheet" type="text/css" href="css/contextmenu.css" />
+    <link rel="stylesheet" type="text/css" href="css/scrollbar.css" />
+    <link rel="stylesheet" type="text/css" href="css/responsive.css" />
+    <link rel="stylesheet" type="text/css" href="css/icons.css" />
+</head>
+<body>
+    <div id="desktop">
+        <div id="topbar">
+            <div class="top-left">
+                <div class="top-item active-app" id="appleButton">
+                    Menu
+                </div>
+                <div class="top-item hide-mobile">
+                    File
+                </div>
+                <div class="top-item hide-mobile">
+                    Edit
+                </div>
+                <div class="top-item hide-mobile">
+                    View
+                </div>
+                <div class="top-item hide-mobile">
+                    Go
+                </div>
+                <div class="top-item hide-mobile">
+                    Window
+                </div>
+                <div class="top-item hide-mobile">
+                    Help
+                </div>
+            </div>
+            <div class="top-right">
+                <span id="clock"></span>
+                <span id="controlButton" title="Quick Settings" style="cursor:pointer">☰</span>
+            </div>
+        </div>
+        <div id="controlCenter">
+            <div class="control-grid">
+                <div class="control-card" onclick="toggleDarkMode()">
+                    <div class="control-icon">
+                        <div class="img-darkmode"></div>
+                    </div>
+                    <div>
+                        Dark Mode
+                    </div>
+                    <div class="control-label">
+                        Appearance
+                    </div>
+                </div>
+                <div class="control-card" onclick="changeWallpaper()">
+                    <div class="control-icon">
+                        <div class="img-wallpaper"></div>
+                    </div>
+                    <div>
+                        Wallpaper
+                    </div>
+                    <div class="control-label">
+                        Change desktop
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="appleMenu" class="appmenu">
+            <div class="context-item" onclick="openApp('about');closeMenus()">
+                About
+            </div>
+            <div class="context-item" onclick="openApp('settings');closeMenus()">
+                System Settings
+            </div>
+            <div class="context-item" onclick="toggleLaunchpad();closeMenus()">
+                Launchpad
+            </div>
+            <div class="context-row"></div>
+            <div class="context-item" onclick="location.reload()">
+                Restart…
+            </div>
+        </div>
+        <div class="desktop-icons">
+            <div class="desktop-icon" ondblclick="toggleLaunchpad()">
+                <div class="desktop-icon-image">
+                    <div class="icon-pc"></div>
+                </div>
+                <div class="desktop-icon-name">
+                    Computer
+                </div>
+            </div>
+            <div class="desktop-icon" onclick="showNotification('Trash', 'Trash is empty.')">
+                <div class="desktop-icon-image">
+                    <div class="icon-trash"></div>
+                </div>
+                <div class="desktop-icon-name">
+                    Trash
+                </div>
+            </div>
+            <div class="desktop-icon" onclick="openApp('finder')">
+                <div class="desktop-icon-image">
+                    <div class="icon-folder"></div>
+                </div>
+                <div class="desktop-icon-name">
+                    Finder
+                </div>
+            </div>
+            <div class="desktop-icon" onclick="openApp('settings')">
+                <div class="desktop-icon-image">
+                    <div class="icon-settings"></div>
+                </div>
+                <div class="desktop-icon-name">
+                    Settings
+                </div>
+            </div>
+            <div class="desktop-icon" onclick="openApp('notes')">
+                <div class="desktop-icon-image">
+                    <div class="icon-notepad"></div>
+                </div>
+                <div class="desktop-icon-name">
+                    Notepad
+                </div>
+            </div>
+        </div>
+        <div id="dock">
+            <div class="dock-item" data-app="finder" title="Finder" onclick="openApp('finder')">
+                <div class="dock-folder"></div>
+            </div>
+            <div class="dock-item" data-app="terminal" title="Terminal" onclick="openApp('terminal')">
+                <div class="dock-terminal"></div>
+            </div>
+            <div class="dock-item" data-app="notes" title="Notepad" onclick="openApp('notes')">
+                <div class="dock-notes"></div>
+            </div>
+            <div class="dock-item" data-app="calculator" title="Calculator" onclick="openApp('calculator')">
+                <div class="dock-calculator"></div>
+            </div>
+            <div class="dock-separator"></div>
+            <div class="dock-item" title="Computer" onclick="toggleLaunchpad()">
+                <div class="dock-launchpad"></div>
+            </div>
+            <div class="dock-item" data-app="settings" title="Settings" onclick="openApp('settings')">
+                <div class="dock-settings"></div>
+            </div>
+        </div>
+        <div id="launchpad" class="hidden">
+            <input id="launchpadSearch" class="launchpad-search" placeholder="Search" oninput="filterLaunchpad()">
+            <div class="launchpad-grid" id="launchpadGrid">
+                <div class="launch-app" data-name="Finder" onclick="launchApp('finder')">
+                    <div class="icon-folder"></div>
+                    <div class="launch-name">Finder</div>
+                </div>
+                <div class="launch-app" data-name="Notes" onclick="launchApp('notes')">
+                    <div class="icon-notepad"></div>
+                    <div class="launch-name">Notepad</div>
+                </div>
+                <div class="launch-app" data-name="Calculator" onclick="launchApp('calculator')">
+                    <div class="icon-calculator"></div>
+                    <div class="launch-name">Calculator</div>
+                </div>
+                <div class="launch-app" data-name="Terminal" onclick="launchApp('terminal')">
+                    <div class="icon-terminal"></div>
+                    <div class="launch-name">Terminal</div>
+                </div>
+                <div class="launch-app" data-name="Settings" onclick="launchApp('settings')">
+                    <div class="icon-settings"></div>
+                    <div class="launch-name">Settings</div>
+                </div>
+                <div class="launch-app" data-name="About" onclick="launchApp('about')">
+                    <div class="icon-about"></div>
+                    <div class="launch-name">About</div>
+                </div>
+            </div>
+        </div>
+        <div id="notifications"></div>
+        <div id="contextMenu">
+            <div class="context-item" onclick="refreshDesktop()">
+                Refresh Desktop
+            </div>
+            <div class="context-row"></div>
+            <div class="context-item" onclick="openApp('finder')">
+                Open Finder
+            </div>
+            <div class="context-item" onclick="openApp('terminal')">
+                Open Terminal
+            </div>
+            <div class="context-row"></div>
+            <div class="context-item" onclick="changeWallpaper()">
+                Change Wallpaper
+            </div>
+            <div class="context-item" onclick="openApp('settings')">
+                Desktop Settings
+            </div>
+        </div>
+        <div class="window hidden" id="window-settings" style="left: 18%; top: 14%; width: 780px; height: 510px">
+            <div class="window-header">
+                <div class="window-controls">
+                    <button class="window-control window-close" onclick="closeApp('settings')"></button>
+                    <button class="window-control window-minimize" onclick="minimizeApp('settings')"></button>
+                    <button class="window-control window-maximize" onclick="toggleMaximize('settings')"></button>
+                </div>
+                <div class="window-title">System Settings</div>
+            </div>
+            <div class="window-body">
+                <div class="settings">
+                    <aside class="settings-sidebar">
+                        <div class="sidebar-item active">⚙️ General</div>
+                        <div class="sidebar-item">🖥️ Display</div>
+                        <div class="sidebar-item">🔊 Sound</div>
+                        <div class="sidebar-item">🌐 Network</div>
+                        <div class="sidebar-item">🔐 Privacy</div>
+                    </aside>
+                    <main class="settings-main">
+                        <div class="settings-card">
+                            <h2>Appearance</h2>
+                            <div class="settings-row">
+                                <span> Dark Mode </span>
+                                <label class="switch">
+                                    <input id="darkMode" type="checkbox" onchange="setDarkMode()" />
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-row">
+                                <span> Notifications </span>
+                                <label class="switch">
+                                    <input id="notificationsEnabled" type="checkbox" checked />
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h2>Desktop</h2>
+                            <div class="settings-row">
+                                <span> Wallpaper </span>
+                                <button class="tool-button" onclick="changeWallpaper()">Change</button>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h2>About</h2>
+                            <div class="settings-row">
+                                <span> Web Desktop Version </span>
+                                <span> 2.0 </span>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+        <div class="window hidden" id="window-about" style="left: 38%; top: 19%; width: 430px; height: 360px">
+            <div class="window-header">
+                <div class="window-controls">
+                    <button class="window-control window-close" onclick="closeApp('about')"></button>
+                    <button class="window-control window-minimize" onclick="minimizeApp('about')"></button>
+                    <button class="window-control window-maximize" onclick="toggleMaximize('about')"></button>
+                </div>
+                <div class="window-title">About This</div>
+            </div>
+            <div class="window-body">
+                <div class="about">
+                    <div class="about-logo">
+                        <div class="logoicon"></div>
+                    </div>
+                    <h2>Web Desktop</h2>
+                    <p>A premium browser desktop experience.</p>
+                    <p>Version 2.0</p>
+                    <p>HTML • CSS • JavaScript</p>
+                </div>
+            </div>
+        </div>
+        <div class="window hidden" id="window-calculator" style="left: 37%; top: 13%; width: 300px; max-width: 300px; min-width: 300px; height: 450px; max-height: 450px; min-height: 450px">
+            <div class="window-header">
+                <div class="window-controls">
+                    <button class="window-control window-close" onclick="closeApp('calculator')"></button>
+                    <button class="window-control window-minimize" onclick="minimizeApp('calculator')"></button>
+                </div>
+                <div class="window-title">Calculator</div>
+            </div>
+            <div class="window-body">
+                <div class="calculator">
+                    <div class="calc-display" id="calcDisplay">0</div>
+                    <div class="calc-grid">
+                        <button class="calc-btn function" onclick="calcClear()">AC</button>
+                        <button class="calc-btn function" onclick="calcSign()">±</button>
+                        <button class="calc-btn function" onclick="calcPercent()">%</button>
+                        <button class="calc-btn operator" onclick="calcOperator('/')">÷</button>
+                        <button class="calc-btn" onclick="calcNumber('7')">7</button>
+                        <button class="calc-btn" onclick="calcNumber('8')">8</button>
+                        <button class="calc-btn" onclick="calcNumber('9')">9</button>
+                        <button class="calc-btn operator" onclick="calcOperator('*')">×</button>
+                        <button class="calc-btn" onclick="calcNumber('4')">4</button>
+                        <button class="calc-btn" onclick="calcNumber('5')">5</button>
+                        <button class="calc-btn" onclick="calcNumber('6')">6</button>
+                        <button class="calc-btn operator" onclick="calcOperator('-')">−</button>
+                        <button class="calc-btn" onclick="calcNumber('1')">1</button>
+                        <button class="calc-btn" onclick="calcNumber('2')">2</button>
+                        <button class="calc-btn" onclick="calcNumber('3')">3</button>
+                        <button class="calc-btn operator" onclick="calcOperator('+')">+</button>
+                        <button class="calc-btn zero" onclick="calcNumber('0')">0</button>
+                        <button class="calc-btn" onclick="calcNumber('.')">.</button>
+                        <button class="calc-btn operator" onclick="calcEquals()">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="window hidden" id="window-finder" style="left: 13%; top: 14%; width: 780px; height: 520px">
+            <div class="window-header">
+                <div class="window-controls">
+                    <button class="window-control window-close" onclick="closeApp('finder')"></button>
+                    <button class="window-control window-minimize" onclick="minimizeApp('finder')"></button>
+                    <button class="window-control window-maximize" onclick="toggleMaximize('finder')"></button>
+                </div>
+                <div class="window-title">Finder</div>
+            </div>
+            <div class="window-body">
+                <div class="finder">
+                    <aside class="finder-sidebar">
+                        <div class="sidebar-title">Favorites</div>
+                        <div class="sidebar-item active">⭐ Recents</div>
+                        <div class="sidebar-item">🖥️ Desktop</div>
+                        <div class="sidebar-item">📄 Documents</div>
+                        <div class="sidebar-item">📥 Downloads</div>
+                        <div class="sidebar-item">🖼️ Pictures</div>
+                        <div class="sidebar-item">🎵 Music</div>
+                        <div class="sidebar-title">Locations</div>
+                        <div class="sidebar-item">💻 Local Drive</div>
+                        <div class="sidebar-item">☁️ Cloud Drive</div>
+                    </aside>
+                    <main class="finder-main">
+                        <div class="finder-toolbar">
+                            <button class="tool-button" onclick="showNotification('Finder', 'Back')">
+                                ‹
+                            </button>
+                            <button class="tool-button" onclick="showNotification('Finder', 'Forward')">
+                                ›
+                            </button>
+                            <button class="tool-button" onclick="showNotification('Finder', 'New folder created')">
+                                ＋ New Folder
+                            </button>
+                        </div>
+                        <div class="file-grid">
+                            <div class="file">
+                                <div class="file-icon">
+                                    <div class="icon-folder"></div>
+                                </div>
+                                <div class="file-name">Documents</div>
+                            </div>
+                            <div class="file">
+                                <div class="file-icon">
+                                    <div class="icon-folder"></div>
+                                </div>
+                                <div class="file-name">Projects</div>
+                            </div>
+                            <div class="file">
+                                <div class="file-icon">
+                                    <div class="icon-folder"></div>
+                                </div>
+                                <div class="file-name">Downloads</div>
+                            </div>
+                            <div class="file">
+                                <div class="file-icon">
+                                    <div class="icon-folder"></div>
+                                </div>
+                                <div class="file-name">Pictures</div>
+                            </div>
+                            <div class="file" ondblclick="openApp('notes')">
+                                <div class="file-icon">
+                                    <div class="icon-notepad"></div>
+                                </div>
+                                <div class="file-name">Notes.txt</div>
+                            </div>
+                            <div class="file" ondblclick="openApp('terminal')">
+                                <div class="file-icon">
+                                    <div class="icon-terminal"></div>
+                                </div>
+                                <div class="file-name">File.cmd</div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+        <div class="window hidden" id="window-notes" style="left: 20%; top: 15%; width: 720px; height: 500px">
+            <div class="window-header">
+                <div class="window-controls">
+                    <button class="window-control window-close" onclick="closeApp('notes')"></button>
+                    <button class="window-control window-minimize" onclick="minimizeApp('notes')"></button>
+                    <button class="window-control window-maximize" onclick="toggleMaximize('notes')"></button>
+                </div>
+                <div class="window-title">Notes</div>
+            </div>
+            <div class="window-body">
+                <div class="notes">
+                    <div class="notes-list">
+                        <div class="note-item active" onclick="loadNote('Welcome')">
+                            <div class="note-title-small">Welcome</div>
+                            <div class="note-preview">Welcome to Web Desktop...</div>
+                        </div>
+                        <div class="note-item" onclick="loadNote('Ideas')">
+                            <div class="note-title-small">Ideas</div>
+                            <div class="note-preview">Things to build...</div>
+                        </div>
+                    </div>
+                    <div class="note-editor">
+                        <input id="noteTitle" value="Welcome" />
+                        <textarea id="noteText">Welcome to Web Desktop.</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="window hidden" id="window-terminal" style="left: 20%; top: 20%; width: 680px; height: 430px">
+            <div class="window-header">
+                <div class="window-controls">
+                    <button class="window-control window-close" onclick="closeApp('terminal')"></button>
+                    <button class="window-control window-minimize" onclick="minimizeApp('terminal')"></button>
+                    <button class="window-control window-maximize" onclick="toggleMaximize('terminal')"></button>
+                </div>
+                <div class="window-title">Terminal</div>
+            </div>
+            <div class="window-body">
+                <div class="terminal" id="terminal">
+                    <div class="terminal-output" id="terminalOutput">
+                        Terminal
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt"> command % </span>
+                        <input id="terminalInput" class="terminal-input" autocomplete="off" spellcheck="false" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/wallpapers.js"></script>
+    <script src="js/clock.js"></script>
+    <script src="js/appwindow.js"></script>
+    <script src="js/appicon.js"></script>
+    <script src="js/controlcenter.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/desktopselection.js"></script>
+    <script src="js/launchpad.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/drawmode.js"></script>
+    <script src="js/wallpaper.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

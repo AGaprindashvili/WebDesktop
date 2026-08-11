@@ -1,0 +1,1 @@
+const appleButton = document.getElementById("appleButton"), appleMenu = document.getElementById("appleMenu"); appleButton.addEventListener("click", e => { e.stopPropagation(), appleMenu.style.display = "block" === appleMenu.style.display ? "none" : "block" });

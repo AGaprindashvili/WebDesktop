@@ -1,0 +1,1 @@
+#contextMenu{position:fixed;display:none;width:210px;padding:6px;border-radius:12px;background:rgba(35,35,40,.92);backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.12);color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4);z-index:70000}.context-item{padding:9px 11px;border-radius:7px;cursor:pointer;font-size:13px}.context-item:hover{background:#0a84ff}

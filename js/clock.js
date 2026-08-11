@@ -1,0 +1,1 @@
+function updateClock() { let t = new Date, e = t.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }) + " " + t.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); document.getElementById("clock").textContent = e } updateClock(), setInterval(updateClock, 1e3);

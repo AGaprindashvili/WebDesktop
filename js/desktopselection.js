@@ -1,0 +1,1 @@
+document.querySelectorAll(".desktop-icon").forEach(e => { e.addEventListener("click", c => { document.querySelectorAll(".desktop-icon").forEach(e => { e.classList.remove("selected") }), e.classList.add("selected"), c.stopPropagation() }) });

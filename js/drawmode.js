@@ -1,0 +1,1 @@
+function setDarkMode() { let e = document.getElementById("darkMode").checked; document.body.classList.toggle("dark", e), localStorage.setItem("webmac-dark", e ? "1" : "0") } function toggleDarkMode() { let e = document.getElementById("darkMode"); e.checked = !e.checked, setDarkMode() }

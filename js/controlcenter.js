@@ -1,0 +1,1 @@
+const controlButton = document.getElementById("controlButton"), controlCenter = document.getElementById("controlCenter"); controlButton.addEventListener("click", t => { t.stopPropagation(), controlCenter.classList.toggle("open") });
